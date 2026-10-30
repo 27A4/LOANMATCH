@@ -1,4 +1,3 @@
-
         :root {
             --navy: #173968;
             --navy-dark: #102b50;
@@ -26,9 +25,6 @@
         a {
             text-decoration: none;
             color: inherit;
-        }
-        button {
-            font-family: inherit;
         }
         .container {
             width: min(1200px, 92%);
