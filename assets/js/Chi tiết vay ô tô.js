@@ -80,11 +80,26 @@ document.addEventListener("DOMContentLoaded", () => {
           <td style="padding: 12px; font-size: 13px;">${bank.repayment}</td>
           <td style="padding: 12px; font-size: 13px;">${bank.fees}</td>
           <td style="padding: 12px; text-align: center;">
-            <a href="../../Liên hệ.html?bank=${encodeURIComponent(bank.name)}&product=${encodeURIComponent(productData.name)}"
-   style="background-color: #173d7a; color: #fff; padding: 10px 14px; border-radius: 6px; text-decoration: none; font-size: 13px; font-weight: 600; display: inline-block; white-space: nowrap;">
-    Đăng ký tư vấn
+    <a href="../../Liên hệ.html?bank=${encodeURIComponent(bank.name)}&product=${encodeURIComponent(productData.name)}"
+       style="background-color: #173d7a; color: #fff; padding: 10px 14px; border-radius: 6px; text-decoration: none; font-size: 13px; font-weight: 600; display: inline-block; white-space: nowrap;">
+        Đăng ký tư vấn
+    </a>
+
+    <br><br>
+
+    <a href="${
+    bank.name === "MB" ? "https://www.mbbank.com.vn/ca-nhan/khach-hang-ca-nhan/vay-von" :
+    bank.name === "Vietcombank" ? "https://www.vietcombank.com.vn/vi-VN/KHCN/SPDV/Vay" :
+    bank.name === "VietinBank" ? "https://www.vietinbank.vn/cho-vay" :
+    bank.name === "BIDV" ? "https://bidv.com.vn/vn/ca-nhan/san-pham-dich-vu/vay-ca-nhan" :
+    "#"
+}"
+   target="_blank"
+   rel="noopener noreferrer"
+   style="background-color: #f59e0b; color: #fff; padding: 10px 14px; border-radius: 6px; text-decoration: none; font-size: 13px; font-weight: 600; display: inline-block; white-space: nowrap;">
+    Đăng ký vay
 </a>
-          </td>
+</td>
         </tr>
       `).join("");
     }
