@@ -8,16 +8,9 @@ let categories = [];
 let products = [];
 let selectedCategory = "all";
 let selectedSubCategory = "all";
-
-// Danh mục Sub-tabs cho mục "Khác"
-const subCategories = [
-  { id: "all", name: "Tất cả nhu cầu khác" },
-  { id: "refinancing", name: "Tái tài trợ / Đảo nợ" },
-  { id: "education", name: "Du học & Đào tạo" },
-  { id: "reimbursement", name: "Bù đắp tài chính & Nộp thuế" },
-  { id: "green_finance", name: "Năng lượng xanh" }
-];
-
+if (subCategoryTabs) {
+  subCategoryTabs.style.display = "none";
+}
 async function init() {
   try {
     // 1. Nạp file danh mục
@@ -35,7 +28,6 @@ async function init() {
     products = await productRes.json();
 
     renderTabs();
-    renderSubTabs();
 
     const paramCategory = new URLSearchParams(location.search).get("category") || "all";
     selectCategory(paramCategory);
@@ -67,20 +59,6 @@ function renderTabs() {
   });
 }
 
-function renderSubTabs() {
-  if (!subCategoryTabs) return;
-
-  subCategoryTabs.innerHTML = subCategories.map(sub => `
-    <button class="sub-tab-btn" data-sub="${sub.id}">
-      ${sub.name}
-    </button>
-  `).join("");
-
-  subCategoryTabs.querySelectorAll(".sub-tab-btn").forEach(button => {
-    button.addEventListener("click", () => selectSubCategory(button.dataset.sub));
-  });
-}
-
 function selectCategory(categoryId) {
   const category = categories.find(c => c.id === categoryId) || categories[0];
   selectedCategory = category ? category.id : "all";
@@ -93,51 +71,23 @@ function selectCategory(categoryId) {
   }
 
   if (subCategoryTabs) {
-    if (selectedCategory === "other") {
-      subCategoryTabs.style.display = "flex";
-      updateSubTabActive();
-    } else {
-      subCategoryTabs.style.display = "none";
-    }
+    subCategoryTabs.style.display = "none";
   }
 
   filterAndRender();
-}
-
-function selectSubCategory(subId) {
-  selectedSubCategory = subId;
-  updateSubTabActive();
-  filterAndRender();
-}
-
-function updateSubTabActive() {
-  if (!subCategoryTabs) return;
-  subCategoryTabs.querySelectorAll(".sub-tab-btn").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.sub === selectedSubCategory);
-  });
 }
 
 function filterAndRender() {
   const category = categories.find(c => c.id === selectedCategory) || categories[0];
 
-  // 1. Lọc theo danh mục chính
-  let filtered = selectedCategory === "all"
+  // Lọc theo danh mục chính
+  const filtered = selectedCategory === "all"
     ? products
     : products.filter(product => product.category === selectedCategory);
 
-  // 2. Chỉ lọc sâu theo sub_category nếu người dùng chọn cụ thể 1 sub-tab (khác "all")
-  if (selectedCategory === "other" && selectedSubCategory !== "all") {
-    filtered = filtered.filter(product => product.sub_category === selectedSubCategory);
-  }
-
   // Cập nhật tiêu đề & số lượng
   if (categoryTitle) {
-    if (selectedCategory === "other" && selectedSubCategory !== "all") {
-      const subObj = subCategories.find(s => s.id === selectedSubCategory);
-      categoryTitle.textContent = subObj ? subObj.name : (category ? category.name : "Sản phẩm vay");
-    } else {
-      categoryTitle.textContent = category ? category.name : "Tất cả sản phẩm";
-    }
+    categoryTitle.textContent = category ? category.name : "Tất cả sản phẩm";
   }
   
   if (resultCount) {
@@ -168,7 +118,7 @@ function renderProducts(items) {
       ? `../Tiêu dùng/Vay tiêu dùng có tài sản bảo đảm.html`
       : `../Tiêu dùng/Vay tiêu dùng tín chấp.html?id=${product.id}`;
 
-    const tagLabel = getCategoryName(product.category, product.sub_category);
+    const tagLabel = getCategoryName(product.category);
 
     return `
       <article class="product-card">
@@ -186,12 +136,8 @@ function renderProducts(items) {
   }).join("");
 }
 
-function getCategoryName(catId, subCatId) {
+function getCategoryName(catId) {
   if (catId === "other") {
-    if (subCatId) {
-      const subObj = subCategories.find(s => s.id === subCatId);
-      if (subObj && subObj.id !== "all") return subObj.name;
-    }
     return "Mục đích khác";
   }
   return categories.find(c => c.id === catId)?.name || "Khoản vay";
