@@ -25,10 +25,33 @@
   margin-top: 28px;
 }
 
+.assessment-fields {
+  min-width: 0;
+  margin: 0;
+  padding: 18px;
+  border: 1px solid #dce2ea;
+  border-radius: 9px;
+}
+
+.assessment-fields legend {
+  padding: 0 7px;
+  color: #183b70;
+  font-size: 15px;
+  font-weight: 700;
+}
+
 .form-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px 20px;
+}
+
+.package-specific-fields:empty {
+  display: none;
+}
+
+.package-specific-fields {
+  grid-column: 1 / -1;
 }
 
 .form-grid label {
@@ -49,9 +72,25 @@
   font: inherit;
 }
 
+.assessment-card select:disabled,
+.assessment-card input:disabled,
+.assessment-card button:disabled {
+  cursor: not-allowed;
+  opacity: .65;
+}
+
 .assessment-card button {
   justify-self: start;
   margin-top: 2px;
+}
+
+.assessment-error {
+  padding: 12px 14px;
+  border: 1px solid #f1b6b6;
+  border-radius: 7px;
+  background: #fff5f5;
+  color: #a12626;
+  font-size: 14px;
 }
 
 .assessment-result {
@@ -62,9 +101,31 @@
   background: #f8fafc;
 }
 
+.assessment-result[data-status="eligible"] {
+  border-color: #9bd6b1;
+  background: #f2fbf5;
+}
+
+.assessment-result[data-status="ineligible"] {
+  border-color: #f1c1a8;
+  background: #fff8f4;
+}
+
+.assessment-result[data-status="ineligible"] #resultTitle {
+  color: #a8421c;
+}
+
 .assessment-result h2 {
   margin: 0 0 8px;
   font-size: 22px;
+}
+
+.assessment-result[data-status="eligible"] h2 {
+  color: #176b3a;
+}
+
+.assessment-result[data-status="ineligible"] h2 {
+  color: #a8421c;
 }
 
 .assessment-result > p {
@@ -99,6 +160,7 @@
   margin: 22px 0 0;
   color: #64748b;
   font-size: 0.9rem;
+  line-height: 1.6;
 }
 
 @media (max-width: 600px) {

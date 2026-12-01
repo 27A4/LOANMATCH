@@ -10,9 +10,8 @@
 <body>
   <header class="site-header">
     <div class="container nav">
-      <a class="brand" href="../index.html">Loan<span>Match</span></a>
+      <a class="brand" href="products/Tất cả/Tất cả sản phẩm.html">Loan<span>Match</span></a>
       <nav>
-        <a href="../index.html">Trang chủ</a>
         <a href="../pages/Giới thiệu.html">Giới thiệu</a>
         <a href="products/Tất cả/Tất cả sản phẩm.html">Sản phẩm vay</a>
         <a href="Tính khoản vay.html">Tính khoản vay</a>
@@ -27,54 +26,60 @@
     <section class="assessment-card">
       <p class="eyebrow">CÔNG CỤ THAM KHẢO</p>
       <h1>Thẩm định khoản vay giả định</h1>
-      <p class="assessment-intro">Nhập thông tin thu nhập và tài sản bảo đảm để ước tính khả năng đáp ứng, hạn mức, thời hạn và khoản trả dự kiến.</p>
+      <p class="assessment-intro">Chọn ngân hàng, gói vay và nhập thông tin tài chính phù hợp để xem ước tính hạn mức, lãi suất, thời hạn và khoản trả dự kiến.</p>
 
-      <form id="assessmentForm">
+      <form id="assessmentForm" novalidate>
+        <div id="assessmentLoadError" class="assessment-error" role="alert" hidden></div>
         <div class="form-grid">
-          <label for="collateralType">
-            Loại tài sản bảo đảm
-            <select id="collateralType" name="collateralType" required>
-              <option value="property">Bất động sản</option>
-              <option value="vehicle">Ô tô / xe</option>
-              <option value="valuablePaper">Giấy tờ có giá</option>
+          <label for="bankId">
+            Ngân hàng
+            <select id="bankId" name="bankId" required>
+              <option value="">Đang tải ngân hàng…</option>
             </select>
           </label>
-
-          <label for="collateralValue">
-            Giá trị tài sản / giấy tờ có giá (VND)
-            <input id="collateralValue" name="collateralValue" type="number" min="1" step="1" placeholder="Ví dụ: 1.000.000.000" required>
-          </label>
-
-          <label for="monthlyIncome">
-            Thu nhập hàng tháng (VND)
-            <input id="monthlyIncome" name="monthlyIncome" type="number" min="1" step="1" placeholder="Ví dụ: 30.000.000" required>
-          </label>
-
-          <label for="existingPayments">
-            Khoản trả nợ hàng tháng hiện tại (VND)
-            <input id="existingPayments" name="existingPayments" type="number" min="0" step="1" value="0" required>
-          </label>
-
-          <label for="requestedAmount">
-            Số tiền muốn vay (VND)
-            <input id="requestedAmount" name="requestedAmount" type="number" min="1" step="1" placeholder="Ví dụ: 500.000.000" required>
-          </label>
-
-          <label for="loanTerm">
-            Thời hạn muốn vay
-            <select id="loanTerm" name="loanTerm" required></select>
+          <label for="productId">
+            Gói vay
+            <select id="productId" name="productId" required disabled>
+              <option value="">Chọn ngân hàng trước</option>
+            </select>
           </label>
         </div>
 
-        <button class="btn btn-primary" type="submit">Xem kết quả giả định</button>
+        <fieldset id="loanDetails" class="assessment-fields" disabled hidden>
+          <legend>Thông tin tài chính và khoản vay</legend>
+          <div class="form-grid">
+            <label id="incomeLabel" for="monthlyIncome">
+              Thu nhập hàng tháng sau thuế (VND)
+              <input id="monthlyIncome" name="monthlyIncome" type="number" min="1" step="1" placeholder="Ví dụ: 30.000.000" required>
+            </label>
+            <label for="existingPayments">
+              Tổng khoản trả nợ hàng tháng hiện tại (VND)
+              <input id="existingPayments" name="existingPayments" type="number" min="0" step="1" value="0" required>
+            </label>
+            <div id="packageSpecificFields" class="form-grid package-specific-fields"></div>
+            <label for="requestedAmount">
+              Số tiền muốn vay (VND)
+              <input id="requestedAmount" name="requestedAmount" type="number" min="1" step="1" placeholder="Ví dụ: 500.000.000" required>
+            </label>
+            <label for="loanTerm">
+              Thời hạn muốn vay
+              <select id="loanTerm" name="loanTerm" required disabled>
+                <option value="">Chọn gói vay trước</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+
+        <button id="assessmentSubmit" class="btn btn-primary" type="submit" disabled>Xem kết quả giả định</button>
       </form>
 
       <section id="assessmentResult" class="assessment-result" aria-live="polite" aria-atomic="true" hidden>
         <h2 id="resultTitle"></h2>
         <p id="resultMessage"></p>
         <dl class="result-grid">
-          <div><dt>Hạn mức tối đa tham khảo</dt><dd id="maximumAmount"></dd></div>
-          <div><dt>Lãi suất giả định</dt><dd id="interestRate"></dd></div>
+          <div><dt>Ngân hàng và gói vay</dt><dd id="selectedProduct"></dd></div>
+          <div><dt>Hạn mức tối đa ở kỳ hạn đã chọn (tham khảo)</dt><dd id="maximumAmount"></dd></div>
+          <div><dt>Lãi suất trong dữ liệu demo</dt><dd id="interestRate"></dd></div>
           <div><dt>Thời hạn bạn chọn</dt><dd id="selectedTerm"></dd></div>
           <div><dt>Thời hạn tối đa tham khảo</dt><dd id="maximumTerm"></dd></div>
           <div><dt>Khoản trả hàng tháng ước tính</dt><dd id="monthlyPayment"></dd></div>
@@ -82,88 +87,9 @@
         </dl>
       </section>
 
-      <p class="assessment-note"><strong>Lưu ý:</strong> Hạn mức, tỷ lệ tài sản được vay, lãi suất và thời hạn trong công cụ là giả định minh họa, không phải biểu lãi suất hay chính sách của ngân hàng. Kết quả không phải quyết định hoặc cam kết cấp tín dụng; ngân hàng sẽ thẩm định hồ sơ, tài sản và điều kiện thực tế.</p>
+      <p class="assessment-note"><strong>Lưu ý quan trọng:</strong> Đây chỉ là phép tính minh họa phía trình duyệt. Lãi suất lấy từ dữ liệu demo của sản phẩm, không được xác nhận là lãi suất hiện hành của ngân hàng. Công cụ giả định tổng khoản trả nợ không vượt 40% thu nhập; tỷ lệ tài sản bảo đảm tối đa là 70% với bất động sản, 60% với xe và 90% với giấy tờ có giá; khoản vay mua ô tô giả định tối đa 80% giá xe. Thời hạn tối đa cũng là giả định theo gói. Đây không phải chính sách của bất kỳ ngân hàng nào. Kết quả không dự đoán hay cam kết hồ sơ sẽ được duyệt; ngân hàng cần thẩm định thực tế.</p>
     </section>
   </main>
-
-  <script>
-    const loanAssumptions = {
-      property: { label: "Bất động sản", loanToValue: 0.7, annualRate: 0.105, maximumMonths: 240 },
-      vehicle: { label: "Ô tô / xe", loanToValue: 0.7, annualRate: 0.125, maximumMonths: 84 },
-      valuablePaper: { label: "Giấy tờ có giá", loanToValue: 0.9, annualRate: 0.08, maximumMonths: 60 }
-    };
-    const assessmentForm = document.getElementById("assessmentForm");
-    const collateralType = document.getElementById("collateralType");
-    const loanTerm = document.getElementById("loanTerm");
-    const assessmentResult = document.getElementById("assessmentResult");
-    const moneyFormat = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 0 });
-
-    function updateLoanTerms() {
-      const { maximumMonths } = loanAssumptions[collateralType.value];
-      const terms = [12, 24, 36, 60, 84, 120, 180, 240].filter(months => months <= maximumMonths);
-      loanTerm.replaceChildren(...terms.map(months => {
-        const option = document.createElement("option");
-        option.value = String(months);
-        option.textContent = `${months} tháng (${months / 12} năm)`;
-        option.selected = months === maximumMonths;
-        return option;
-      }));
-    }
-
-    function calculateMonthlyPayment(principal, annualRate, months) {
-      const monthlyRate = annualRate / 12;
-      if (monthlyRate === 0) return principal / months;
-      const growth = (1 + monthlyRate) ** months;
-      return principal * monthlyRate * growth / (growth - 1);
-    }
-
-    function calculateAffordablePrincipal(monthlyBudget, annualRate, months) {
-      const monthlyRate = annualRate / 12;
-      if (monthlyRate === 0) return monthlyBudget * months;
-      const discount = (1 + monthlyRate) ** months;
-      return monthlyBudget * (discount - 1) / (monthlyRate * discount);
-    }
-
-    function formatCurrency(amount) {
-      return `${moneyFormat.format(Math.max(0, Math.round(amount)))} VND`;
-    }
-
-    collateralType.addEventListener("change", updateLoanTerms);
-    updateLoanTerms();
-
-    assessmentForm.addEventListener("submit", event => {
-      event.preventDefault();
-      if (!assessmentForm.reportValidity()) return;
-
-      const data = new FormData(assessmentForm);
-      const assumption = loanAssumptions[data.get("collateralType")];
-      const collateralValue = Number(data.get("collateralValue"));
-      const income = Number(data.get("monthlyIncome"));
-      const existingPayments = Number(data.get("existingPayments"));
-      const requestedAmount = Number(data.get("requestedAmount"));
-      const months = Number(data.get("loanTerm"));
-      const monthlyBudget = Math.max(0, income * 0.4 - existingPayments);
-      const collateralLimit = collateralValue * assumption.loanToValue;
-      const affordabilityLimit = calculateAffordablePrincipal(monthlyBudget, assumption.annualRate, months);
-      const maximumAmount = Math.min(collateralLimit, affordabilityLimit);
-      const estimatedPayment = calculateMonthlyPayment(requestedAmount, assumption.annualRate, months);
-      const paymentRatio = ((existingPayments + estimatedPayment) / income) * 100;
-      const appearsEligible = requestedAmount <= maximumAmount && paymentRatio <= 40;
-
-      document.getElementById("resultTitle").textContent = appearsEligible
-        ? "Khoản vay phù hợp với tiêu chí giả định"
-        : "Khoản vay vượt khả năng tham khảo";
-      document.getElementById("resultMessage").textContent = appearsEligible
-        ? `Với ${assumption.label.toLowerCase()} đã chọn, số tiền và khoản trả dự kiến đang nằm trong các ngưỡng minh họa.`
-        : "Số tiền đề xuất đang vượt hạn mức tài sản bảo đảm hoặc ngưỡng trả nợ giả định. Bạn có thể thử giảm số tiền vay hoặc điều chỉnh thời hạn.";
-      document.getElementById("maximumAmount").textContent = formatCurrency(maximumAmount);
-      document.getElementById("interestRate").textContent = `${(assumption.annualRate * 100).toLocaleString("vi-VN", { maximumFractionDigits: 1 })}%/năm`;
-      document.getElementById("selectedTerm").textContent = `${months} tháng (${months / 12} năm)`;
-      document.getElementById("maximumTerm").textContent = `${assumption.maximumMonths} tháng (${assumption.maximumMonths / 12} năm)`;
-      document.getElementById("monthlyPayment").textContent = formatCurrency(estimatedPayment);
-      document.getElementById("paymentRatio").textContent = `${paymentRatio.toLocaleString("vi-VN", { maximumFractionDigits: 1 })}%`;
-      assessmentResult.hidden = false;
-    });
-  </script>
+  <script src="../assets/js/Thẩm định giả định.js"></script>
 </body>
 </html>
