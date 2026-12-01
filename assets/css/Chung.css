@@ -13,7 +13,7 @@
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  font-family: Abril Fatface & Roboto ;
+  font-family: "Times New Roman", Times, serif;
   color: var(--text);
   background: var(--bg);
   line-height: 1.6;

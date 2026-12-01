@@ -3,125 +3,137 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LoanMatch - Tìm khoản vay phù hợp</title>
-  <link rel="stylesheet" href="assets/css/Chung.css">
-  <link rel="stylesheet" href="assets/css/Trang chủ.css">
-  <link rel="stylesheet" href="assets/css/Liên hệ.css">
+  <meta name="theme-color" content="#0b3e7d">
+  <title>Đăng nhập - LoanMatch</title>
+  <link rel="stylesheet" href="assets/css/Đăng nhập.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="container nav">
-      <a class="brand" href="index.html">Loan<span>Match</span></a>
-      <nav>
-        <a class="active" href="index.html">Trang chủ</a>
-        <a href="pages/products/Tất cả/Tất cả sản phẩm.html">Sản phẩm vay</a>
-        <a href="pages/Tính khoản vay.html">Tính khoản vay</a>
-        <a href="pages/Thẩm định giả định.html">Thẩm định giả định</a>
-        <a href="pages/Về chúng tôi.html">Về chúng tôi</a>
-        <a href= "pages/Liên hệ.html">Liên hệ và tư vấn</a>
+  <main class="login-layout">
+    <section class="welcome-panel" aria-label="Giới thiệu LoanMatch">
+      <a class="brand brand-light" href="index.html" aria-label="LoanMatch">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M5 19 24 5l19 14M10 17v-2l14-10 14 10v2M12 25l7-7a4 4 0 0 1 6 0l2 2 4-3a4 4 0 0 1 5 1l4 4-15 14a5 5 0 0 1-7 0l-9-8a4 4 0 0 1 0-6Z" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="m18 27 7 6m-2-10 8 7m-2-12 8 6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>Loan<span class="brand-accent">Match</span></span>
+      </a>
+      <p class="brand-tagline">Kết nối tài chính thông minh</p>
 
-      </nav>
-    </div>
-  </header>
+      <div class="welcome-copy">
+        <p class="eyebrow">CHÀO MỪNG ĐẾN VỚI LOANMATCH</p>
+        <h1>Nền tảng kết nối<br>người vay và tổ chức cho vay</h1>
+        <p class="welcome-description">Tìm kiếm khoản vay phù hợp, so sánh minh bạch, kết nối nhanh chóng.</p>
+      </div>
 
-  <main>
-    <section class="hero">
-      <div class="container hero-inner">
-        <div>
-          <p class="eyebrow">LOANMATCH</p>
-          <h1>Tìm khoản vay phù hợp<br>với nhu cầu của bạn</h1>
-          <p class="hero-text">Khám phá, xem thông tin và so sánh các sản phẩm vay dành cho khách hàng cá nhân từ nhiều ngân hàng.</p>
-          <a class="btn btn-primary" href="pages/products/Tất cả/Tất cả sản phẩm.html">Khám phá sản phẩm vay</a>
+      <div class="city-art" aria-hidden="true">
+        <div class="sun-glow"></div>
+        <div class="building building-one"><i></i><i></i><i></i></div>
+        <div class="building building-two"><i></i><i></i><i></i><i></i></div>
+        <div class="building building-three"><i></i><i></i><i></i></div>
+        <div class="building building-four"><i></i><i></i><i></i><i></i></div>
+        <div class="shield-art">
+          <svg viewBox="0 0 100 112" fill="none">
+            <path d="M50 5 88 20v29c0 25-16 45-38 57C28 94 12 74 12 49V20L50 5Z" fill="rgba(111,190,255,.16)" stroke="#9cdbff" stroke-width="3"/>
+            <path d="M29 43h42M35 37l15-11 15 11M34 67h32M38 43v19m12-19v19m12-19v19" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
         </div>
+        <div class="art-chip chip-left"><span>⌕</span> So sánh đa dạng sản phẩm</div>
+        <div class="art-chip chip-right"><span>✓</span> An toàn, minh bạch</div>
+        <div class="art-horizon"></div>
       </div>
+      <p class="welcome-footnote">LoanMatch — Cầu nối vững chắc cho kế hoạch tài chính của bạn.</p>
     </section>
 
-    <section class="container section">
-      <div class="section-heading">
-        <p class="eyebrow">BẮT ĐẦU TỪ NHU CẦU</p>
-        <h2>Bạn muốn vay cho mục đích gì?</h2>
-        <p>Chọn mục đích vay để xem các sản phẩm phù hợp.</p>
-      </div>
+    <section class="form-panel" aria-labelledby="login-title">
+      <div class="login-card">
+        <a class="brand brand-dark" href="index.html" aria-label="LoanMatch">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none">
+              <path d="M5 19 24 5l19 14M10 17v-2l14-10 14 10v2M12 25l7-7a4 4 0 0 1 6 0l2 2 4-3a4 4 0 0 1 5 1l4 4-15 14a5 5 0 0 1-7 0l-9-8a4 4 0 0 1 0-6Z" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="m18 27 7 6m-2-10 8 7m-2-12 8 6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span>Loan<span class="brand-accent">Match</span></span>
+        </a>
 
-      <div class="category-grid">
-        <a class="category-card" href="pages/products/Tiêu dùng/Tiêu dùng.html">
-          <span class="category-icon">▣</span>
-          <h3>Tiêu dùng</h3>
-          <p>Phục vụ các nhu cầu chi tiêu cá nhân.</p>
-        </a>
-        <a class="category-card" href="pages/products/Ô tô/Ô tô.html">
-          <span class="category-icon">▰</span>
-          <h3>Mua ô tô</h3>
-          <p>Khoản vay phục vụ nhu cầu mua xe.</p>
-        </a>
-        <a class="category-card" href="pages/products/Sản xuất kinh doanh/Sản xuất kinh doanh.html">
-          <span class="category-icon">▤</span>
-          <h3>Sản xuất kinh doanh</h3>
-          <p>Hỗ trợ vốn cho hoạt động kinh doanh.</p>
-        </a>
-        <a class="category-card" href="pages/products/Bất động sản/Bất động sản.html">
-          <span class="category-icon">⌂</span>
-          <h3>Nhu cầu bất động sản</h3>
-          <p>Vay mua, xây dựng và các nhu cầu liên quan.</p>
-        </a>
-        <a class="category-card" href="pages/products/Khác/Khác.html">
-          <span class="category-icon">＋</span>
-          <h3>Mục đích khác</h3>
-          <p>Khám phá thêm các nhu cầu vay khác.</p>
-        </a>
+        <header class="form-heading">
+          <h2 id="login-title">Đăng nhập</h2>
+          <p>Chọn vai trò của bạn để tiếp tục</p>
+        </header>
+
+        <div class="role-options" role="group" aria-label="Chọn vai trò">
+          <button class="role-option is-selected" type="button" data-role="borrower" aria-pressed="true">
+            <span class="role-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <circle cx="15" cy="9" r="6" fill="currentColor"/>
+                <path d="M4 28v-3c0-6 5-10 11-10s11 4 11 10v3H4Z" fill="currentColor"/>
+                <circle cx="25" cy="23" r="6" fill="#f3b845" stroke="white" stroke-width="2"/>
+                <path d="M25 19v8m2-6c0-1-1-1-2-1s-2 0-2 1 1 1 2 2 2 1 2 2-1 1-2 1-2 0-2-1" stroke="white" stroke-width="1.3" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="role-title">Tôi muốn vay</span>
+            <span class="role-description">Tìm khoản vay phù hợp và đăng ký tư vấn.</span>
+            <span class="role-check" aria-hidden="true">✓</span>
+          </button>
+          <button class="role-option" type="button" data-role="lender" aria-pressed="false">
+            <span class="role-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <path d="m3 11 13-7 13 7v3H3v-3Zm3 5h4v10H6zm8 0h4v10h-4zm8 0h4v10h-4ZM4 28h24v2H4z" fill="currentColor"/>
+              </svg>
+            </span>
+            <span class="role-title">Tôi muốn cho vay</span>
+            <span class="role-description">Quản lý và quảng bá sản phẩm vay.</span>
+            <span class="role-check" aria-hidden="true">✓</span>
+          </button>
+        </div>
+
+        <form id="login-form" novalidate>
+          <label class="field-label" for="login-identifier">Email hoặc số điện thoại</label>
+          <div class="input-wrap">
+            <svg class="field-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/>
+              <path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <input id="login-identifier" name="identifier" type="text" autocomplete="username" placeholder="Nhập email hoặc số điện thoại" required>
+          </div>
+
+          <div class="password-label-row">
+            <label class="field-label" for="login-password">Mật khẩu</label>
+            <span class="strength-label" id="strength-label">Chưa nhập</span>
+          </div>
+          <div class="input-wrap">
+            <svg class="field-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="5" y="10" width="14" height="11" rx="2" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu mạnh" aria-describedby="password-requirements" required>
+            <button class="password-toggle" id="toggle-password" type="button" aria-label="Hiện mật khẩu" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" stroke="currentColor" stroke-width="1.8"/>
+                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/>
+              </svg>
+            </button>
+          </div>
+          <div class="strength-meter" aria-hidden="true"><span id="strength-meter-fill"></span></div>
+          <p class="password-requirements" id="password-requirements">Mật khẩu mạnh gồm ít nhất 12 ký tự, có chữ hoa, chữ thường, số và ký tự đặc biệt.</p>
+
+          <a class="forgot-link" href="pages/Liên hệ.html">Quên mật khẩu?</a>
+          <button class="submit-button" type="submit">Đăng nhập <span aria-hidden="true">→</span></button>
+          <p class="form-message" id="form-message" role="alert" aria-live="polite"></p>
+        </form>
+
+        <div class="demo-credentials">
+          <p class="demo-title"><span aria-hidden="true">i</span> Tài khoản dùng thử</p>
+          <p>Email: <code>demo@loanmatch.vn</code></p>
+          <p>Mật khẩu: <code>LoanMatch@2026</code></p>
+        </div>
+        <p class="help-link">Cần hỗ trợ? <a href="pages/Liên hệ.html">Liên hệ LoanMatch</a></p>
+        <p class="demo-warning">Bản demo giao diện: tài khoản được kiểm tra ở trình duyệt, không dùng cho dữ liệu thật.</p>
       </div>
-    </section>
-    <section class="container section intro-strip">
-      <div>
-        <p class="eyebrow">LOANMATCH</p>
-        <h2>So sánh trước khi lựa chọn</h2>
-      </div>
-      <p>LoanMatch tập trung thông tin vào điều kiện vay, số tiền tối đa, thời hạn, hồ sơ, quy trình, ngày trả nợ và biểu phí để bạn dễ dàng đối chiếu giữa các ngân hàng.</p>
     </section>
   </main>
-
-  <footer class="footer">
-  <hr>
-  <div class="footer-container">
-    <div class="footer-col">
-      <h3>LoanMatch</h3>
-      <p>Giải pháp so sánh và tư vấn khoản vay tối ưu, minh bạch cho người dùng.</p>
-    </div>
-    <div class="footer-col">
-      <h3>Thông tin liên hệ</h3>
-      <p><strong>Địa chỉ:</strong> Hà Nội, Việt Nam</p>
-      <p><strong>Hotline:</strong> 0123 456 789</p>
-      <p><strong>Email:</strong> support@loanmatch.com</p>
-    </div>
-    <div class="footer-col">
-      <h3>Liên kết nhanh</h3>
-      <ul>
-        <li><a href="index.html">Trang chủ</a></li>
-        <li><a href="pages/products/Tất cả/Tất cả sản phẩm.html">Sản phẩm vay</a></li>
-        <li><a href="pages/Tính khoản vay.html">Tính khoản vay</a></li>
-        <li><a href="pages/Thẩm định giả định.html">Thẩm định giả định</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <p> LoanMatch · Website phục vụ nhu cầu tư vấn so sánh khoản vay</p>
-  </div>
-  </hr> 
-</footer>
-<!--Phần liên hệ nổi bật-->
-<div class="floating-contact">
-  <a href="tel:0975993576" class="contact-icon phone" title="Gọi ngay">
-    📞 
-  </a>
-  <a href="https://zalo.me/0123456789" target="_blank" class="contact-icon zalo" title="Chat Zalo">
-    Zalo
-  </a>
-  <a href="https://m.me/yourpage" target="_blank" class="contact-icon messenger" title="Messenger">
-    💬
-  </a>
-  <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="contact-icon back-to-top" title="Lên đầu trang">
-    ▲
-  </button>
-</div>
+  <script src="assets/js/Đăng nhập.js"></script>
 </body>
 </html>

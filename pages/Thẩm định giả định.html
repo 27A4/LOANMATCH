@@ -10,9 +10,9 @@
 <body>
   <header class="site-header">
     <div class="container nav">
-      <a class="brand" href="../index.html">Loan<span>Match</span></a>
+      <a class="brand" href="products/Tất cả/Tất cả sản phẩm.html">Loan<span>Match</span></a>
       <nav>
-        <a href="../index.html">Trang chủ</a>
+        <a href="../pages/Giới thiệu.html">Giới thiệu</a>
         <a href="products/Tất cả/Tất cả sản phẩm.html">Sản phẩm vay</a>
         <a href="Tính khoản vay.html">Tính khoản vay</a>
         <a class="active" href="Thẩm định giả định.html">Thẩm định giả định</a>
@@ -25,41 +25,71 @@
   <main class="container assessment-page">
     <section class="assessment-card">
       <p class="eyebrow">CÔNG CỤ THAM KHẢO</p>
-      <h1>Thẩm định giả định</h1>
-      <p>Ước tính tỷ lệ nghĩa vụ trả nợ hàng tháng so với thu nhập của bạn.</p>
+      <h1>Thẩm định khoản vay giả định</h1>
+      <p class="assessment-intro">Chọn ngân hàng, gói vay và nhập thông tin tài chính phù hợp để xem ước tính hạn mức, lãi suất, thời hạn và khoản trả dự kiến.</p>
 
-      <form id="assessmentForm">
-        <label for="monthlyIncome">Thu nhập hàng tháng (VND)</label>
-        <input id="monthlyIncome" name="monthlyIncome" type="number" min="1" step="1" required>
+      <form id="assessmentForm" novalidate>
+        <div id="assessmentLoadError" class="assessment-error" role="alert" hidden></div>
+        <div class="form-grid">
+          <label for="bankId">
+            Ngân hàng
+            <select id="bankId" name="bankId" required>
+              <option value="">Đang tải ngân hàng…</option>
+            </select>
+          </label>
+          <label for="productId">
+            Gói vay
+            <select id="productId" name="productId" required disabled>
+              <option value="">Chọn ngân hàng trước</option>
+            </select>
+          </label>
+        </div>
 
-        <label for="existingPayments">Khoản trả nợ hàng tháng hiện tại (VND)</label>
-        <input id="existingPayments" name="existingPayments" type="number" min="0" step="1" value="0" required>
+        <fieldset id="loanDetails" class="assessment-fields" disabled hidden>
+          <legend>Thông tin tài chính và khoản vay</legend>
+          <div class="form-grid">
+            <label id="incomeLabel" for="monthlyIncome">
+              Thu nhập hàng tháng sau thuế (VND)
+              <input id="monthlyIncome" name="monthlyIncome" type="number" min="1" step="1" placeholder="Ví dụ: 30.000.000" required>
+            </label>
+            <label for="existingPayments">
+              Tổng khoản trả nợ hàng tháng hiện tại (VND)
+              <input id="existingPayments" name="existingPayments" type="number" min="0" step="1" value="0" required>
+            </label>
+            <div id="packageSpecificFields" class="form-grid package-specific-fields"></div>
+            <label for="requestedAmount">
+              Số tiền muốn vay (VND)
+              <input id="requestedAmount" name="requestedAmount" type="number" min="1" step="1" placeholder="Ví dụ: 500.000.000" required>
+            </label>
+            <label for="loanTerm">
+              Thời hạn muốn vay
+              <select id="loanTerm" name="loanTerm" required disabled>
+                <option value="">Chọn gói vay trước</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
 
-        <label for="proposedPayment">Khoản trả nợ dự kiến hàng tháng (VND)</label>
-        <input id="proposedPayment" name="proposedPayment" type="number" min="0" step="1" required>
-
-        <button class="btn btn-primary" type="submit">Xem kết quả giả định</button>
+        <button id="assessmentSubmit" class="btn btn-primary" type="submit" disabled>Xem kết quả giả định</button>
       </form>
 
-      <p id="assessmentResult" class="assessment-result" aria-live="polite"></p>
-      <p class="assessment-note">Kết quả chỉ mang tính tham khảo, không phải quyết định cấp tín dụng. Ngân hàng sẽ thẩm định dựa trên hồ sơ và chính sách thực tế.</p>
+      <section id="assessmentResult" class="assessment-result" aria-live="polite" aria-atomic="true" hidden>
+        <h2 id="resultTitle"></h2>
+        <p id="resultMessage"></p>
+        <dl class="result-grid">
+          <div><dt>Ngân hàng và gói vay</dt><dd id="selectedProduct"></dd></div>
+          <div><dt>Hạn mức tối đa ở kỳ hạn đã chọn (tham khảo)</dt><dd id="maximumAmount"></dd></div>
+          <div><dt>Lãi suất trong dữ liệu demo</dt><dd id="interestRate"></dd></div>
+          <div><dt>Thời hạn bạn chọn</dt><dd id="selectedTerm"></dd></div>
+          <div><dt>Thời hạn tối đa tham khảo</dt><dd id="maximumTerm"></dd></div>
+          <div><dt>Khoản trả hàng tháng ước tính</dt><dd id="monthlyPayment"></dd></div>
+          <div><dt>Tỷ lệ trả nợ / thu nhập sau vay</dt><dd id="paymentRatio"></dd></div>
+        </dl>
+      </section>
+
+      <p class="assessment-note"><strong>Lưu ý quan trọng:</strong> Đây chỉ là phép tính minh họa phía trình duyệt. Lãi suất lấy từ dữ liệu demo của sản phẩm, không được xác nhận là lãi suất hiện hành của ngân hàng. Công cụ giả định tổng khoản trả nợ không vượt 40% thu nhập; tỷ lệ tài sản bảo đảm tối đa là 70% với bất động sản, 60% với xe và 90% với giấy tờ có giá; khoản vay mua ô tô giả định tối đa 80% giá xe. Thời hạn tối đa cũng là giả định theo gói. Đây không phải chính sách của bất kỳ ngân hàng nào. Kết quả không dự đoán hay cam kết hồ sơ sẽ được duyệt; ngân hàng cần thẩm định thực tế.</p>
     </section>
   </main>
-
-  <script>
-    const assessmentForm = document.getElementById("assessmentForm");
-    const assessmentResult = document.getElementById("assessmentResult");
-
-    assessmentForm.addEventListener("submit", event => {
-      event.preventDefault();
-      const formData = new FormData(assessmentForm);
-      const income = Number(formData.get("monthlyIncome"));
-      const existingPayments = Number(formData.get("existingPayments"));
-      const proposedPayment = Number(formData.get("proposedPayment"));
-      const ratio = ((existingPayments + proposedPayment) / income) * 100;
-
-      assessmentResult.textContent = `Tổng khoản trả nợ dự kiến chiếm ${ratio.toLocaleString("vi-VN", { maximumFractionDigits: 1 })}% thu nhập hàng tháng.`;
-    });
-  </script>
+  <script src="../assets/js/Thẩm định giả định.js"></script>
 </body>
 </html>

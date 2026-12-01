@@ -356,13 +356,28 @@ body.innerHTML = data.banks.map(bank => `
       <td>${bank.documents}</td>
       <td>${bank.process}</td>
       <td>${bank.repayment}</td>
-      <td>${bank.fees}</td>
+      <td>${bank.fees}
+
+    <br><br>
+
+    <a href="../../Tính khoản vay.html"
+       style="
+           background-color: #f59e0b;
+           color: #fff;
+           padding: 10px 14px;
+           border-radius: 6px;
+           text-decoration: none;
+           font-size: 13px;
+           font-weight: 600;
+           display: inline-block;
+           white-space: nowrap;
+       ">
+        Tính khoản vay
+    </a>
+</td>
       <td style="padding: 12px; text-align: center;">
-    <a
-        class="consult-btn"
-        href="../../Liên hệ.html?bank=${encodeURIComponent(bank.name)}&product=${encodeURIComponent(data.name)}"
-        style="background-color: #173d7a; color: #fff; padding: 10px 14px; border-radius: 6px; text-decoration: none; font-size: 13px; font-weight: 600; display: inline-block; white-space: nowrap;"
-    >
+    <a href="../../Liên hệ.html?bank=${encodeURIComponent(bank.name)}&product=${encodeURIComponent(data.name)}"
+       style="background-color: #173d7a; color: #fff; padding: 10px 14px; border-radius: 6px; text-decoration: none; font-size: 13px; font-weight: 600; display: inline-block; white-space: nowrap;">
         Đăng ký tư vấn
     </a>
 </td>
@@ -371,4 +386,3 @@ body.innerHTML = data.banks.map(bank => `
 }
 
 init();
-
