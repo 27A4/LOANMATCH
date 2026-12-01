@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giới thiệu dự án · LoanMatch</title>
+  <link rel="stylesheet" href="../assets/css/Chung.css">
+  <link rel="stylesheet" href="../assets/css/Giới thiệu.css">
+  <style>
+    :root {
+      --navy: #163a70;
+      --navy-dark: #0f2952;
+      --blue: #356fac;
+      --blue-soft: #eef4fc;
+      --surface: #ffffff;
+      --surface-alt: #f5f8fc;
+      --ink: #182230;
+      --muted: #5a687a;
+      --line: #e1e9f2;
+      --shadow-sm: 0 4px 14px rgba(22, 58, 112, 0.05);
+      --shadow-md: 0 14px 30px rgba(22, 58, 112, 0.09);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+    }
+
+    body.intro-page {
+      color: var(--ink);
+      background: var(--surface);
+    }
+
+    /* Thanh điều hướng trạng thái active */
+    .site-header nav a.is-active {
+      color: var(--navy);
+      font-weight: 700;
+      position: relative;
+    }
+
+    .site-header nav a.is-active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -6px;
+      height: 2px;
+      background: var(--blue);
+      border-radius: 2px;
+    }
+
+  
+    .lm-hero {
+      padding: 68px 0 56px;
+      background:
+        radial-gradient(circle at 88% 18%, rgba(53, 111, 172, 0.10), transparent 42%),
+        linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .lm-hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .lm-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--navy);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .lm-badge::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--blue);
+    }
+
+    .lm-hero h1 {
+      font-size: clamp(30px, 3.6vw, 42px);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      margin: 0 0 18px;
+      font-weight: 800;
+    }
+
+    .lm-hero h1 span {
+      color: var(--blue);
+    }
+
+    .lm-hero-lead {
+      font-size: 16.5px;
+      line-height: 1.7;
+      color: var(--muted);
+      margin: 0 0 28px;
+      max-width: 600px;
+    }
+
+    .lm-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .btn-lm-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #fff;
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      box-shadow: 0 8px 18px rgba(22, 58, 112, 0.18);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-lm-primary:hover {
+      background: var(--blue);
+      transform: translateY(-1px);
+    }
+
+    .btn-lm-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--navy);
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-lm-ghost:hover {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    /* Khung chỉ số bên phải Hero */
+    .lm-kpi-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .lm-kpi-card {
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: var(--surface-alt);
+      border: 1px solid #e9eff6;
+    }
+
+    .lm-kpi-card .num {
+      display: block;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .lm-kpi-card .label {
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    /* Các section chung */
+    .lm-section {
+      padding: 72px 0;
+    }
+
+    .lm-section.soft {
+      background: var(--surface-alt);
+      border-top: 1px solid #edf2f8;
+      border-bottom: 1px solid #edf2f8;
+    }
+
+    .lm-head {
+      max-width: 720px;
+      margin-bottom: 40px;
+    }
+
+    .lm-head .eyebrow {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+
+    .lm-head h2 {
+      font-size: clamp(24px, 2.8vw, 32px);
+      line-height: 1.25;
+      color: var(--navy);
+      margin: 0 0 12px;
+      letter-spacing: -0.015em;
+    }
+
+    .lm-head p {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    /* 2 cột bối cảnh & cách tiếp cận */
+    .lm-two-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .lm-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 28px 30px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lm-panel-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #eef3f8;
+    }
+
+    .lm-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .lm-dot.warn { background: #d97706; }
+    .lm-dot.good { background: var(--blue); }
+
+    .lm-panel h3 {
+      margin: 0;
+      font-size: 18.5px;
+      color: var(--navy);
+    }
+
+    .lm-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .lm-list li {
+      position: relative;
+      padding-left: 22px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+
+    .lm-list li::before {
+      content: "›";
+      position: absolute;
+      left: 4px;
+      top: -1px;
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 17px;
+    }
+
+    /* 5 nhóm danh mục vay */
+    .lm-cat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .lm-cat-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .lm-cat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: #c7d9ee;
+    }
+
+    .lm-cat-meta {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+      width: fit-content;
+    }
+
+    .lm-cat-card h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      color: var(--navy);
+    }
+
+    .lm-cat-card p {
+      margin: 0 0 18px;
+      font-size: 14.5px;
+      line-height: 1.62;
+      color: var(--muted);
+    }
+
+    .lm-text-link {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lm-text-link:hover {
+      color: var(--blue);
+    }
+
+    /* 3 phân hệ chức năng */
+    .lm-mod-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .lm-mod-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--navy);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lm-mod-step {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--blue);
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .lm-mod-card h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      color: var(--navy);
+    }
+
+    .lm-mod-card p {
+      margin: 0 0 16px;
+      font-size: 14.5px;
+      line-height: 1.62;
+      color: var(--muted);
+    }
+
+    /* Banner lưu ý phạm vi dự án */
+    .lm-notice {
+      background: linear-gradient(135deg, #163a70 0%, #234f8e 100%);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 32px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-md);
+    }
+
+    .lm-notice h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      color: #fff;
+    }
+
+    .lm-notice p {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 740px;
+    }
+
+    .btn-lm-light {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      background: #fff;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 14.5px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-lm-light:hover {
+      background: #eef4fc;
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 960px) {
+      .lm-hero-grid,
+      .lm-two-col,
+      .lm-cat-grid,
+      .lm-mod-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .lm-hero {
+        padding: 48px 0 40px;
+      }
+
+      .lm-section {
+        padding: 52px 0;
+      }
+    }
+  </style>
+</head>
+<body class="intro-page">
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../index.html">Loan<span>Match</span></a>
+      <nav>
+        <a href="../index.html">Trang chủ</a>
+        <a href="Giới thiệu.html" class="active">Giới thiệu</a>
+        <a href="products/Tất cả/Tất cả sản phẩm.html">Sản phẩm vay</a>
+        <a href="Tính khoản vay.html">Tính khoản vay</a>
+        <a href="Thẩm định giả định.html">Thẩm định giả định</a>
+        <a href="Về chúng tôi.html">Về chúng tôi</a>
+        <a href="Liên hệ.html">Liên hệ và tư vấn</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO -->
+    <section class="lm-hero">
+      <div class="container lm-hero-grid">
+        <div>
+          <span class="lm-badge">Giới thiệu dự án</span>
+          <h1>Hệ thống hóa &amp; đối chiếu thông tin <span>khoản vay cá nhân</span></h1>
+          <p class="lm-hero-lead">
+            LoanMatch tổ chức dữ liệu các sản phẩm vay ngân hàng theo mục đích sử dụng vốn và tiêu chí rõ ràng, giúp người dùng cá nhân tra cứu, đối chiếu điều kiện và ước lượng độ phù hợp trước khi liên hệ tư vấn.
+          </p>
+          <div class="lm-actions">
+            <a href="products/Tất cả/Tất cả sản phẩm.html" class="btn-lm-primary">
+              Khám phá 13 sản phẩm vay →
+            </a>
+            <a href="Thẩm định giả định.html" class="btn-lm-ghost">
+              Thẩm định giả định
+            </a>
+          </div>
+        </div>
+
+        <div class="lm-kpi-panel" aria-label="Tổng quan số liệu dự án">
+          <div class="lm-kpi-card">
+            <span class="num">13 gói vay</span>
+            <span class="label">Được chuẩn hóa và trình bày theo khung thông tin đồng nhất</span>
+          </div>
+          <div class="lm-kpi-card">
+            <span class="num">05 nhóm</span>
+            <span class="label">Phân chia theo đúng nhu cầu vay vốn thực tế</span>
+          </div>
+          <div class="lm-kpi-card">
+            <span class="num">100% lọc nhanh</span>
+            <span class="label">Chuyển đổi tức thì giữa các nhóm danh mục sản phẩm</span>
+          </div>
+          <div class="lm-kpi-card">
+            <span class="num">Mô phỏng thử</span>
+            <span class="label">Đánh giá sơ bộ mức độ phù hợp của hồ sơ cá nhân</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BỐI CẢNH & CÁCH TIẾP CẬN -->
+    <section class="lm-section soft">
+      <div class="container">
+        <div class="lm-head">
+          <span class="eyebrow">Bối cảnh xây dựng</span>
+          <h2>Vì sao dự án LoanMatch ra đời?</h2>
+          <p>
+            Phần này đi thẳng vào các vướng mắc thực tế khi người đi vay cá nhân tìm kiếm thông tin và cách LoanMatch tổ chức dữ liệu để hỗ trợ tra cứu rõ ràng hơn.
+          </p>
+        </div>
+
+        <div class="lm-two-col">
+          <div class="lm-panel">
+            <div class="lm-panel-head">
+              <span class="lm-dot warn"></span>
+              <h3>Khó khăn khi tự tìm hiểu gói vay</h3>
+            </div>
+            <ul class="lm-list">
+              <li>Thông tin lãi suất, hạn mức và thời hạn vay nằm rải rác trên nhiều website ngân hàng với cách diễn đạt khác nhau.</li>
+              <li>Khó phân biệt nhanh sự khác biệt giữa vay tín chấp, vay thế chấp tài sản hay cầm cố giấy tờ có giá.</li>
+              <li>Người vay chưa có cơ sở ước lượng khả năng đáp ứng điều kiện hồ sơ trước khi gửi yêu cầu tư vấn.</li>
+            </ul>
+          </div>
+
+          <div class="lm-panel">
+            <div class="lm-panel-head">
+              <span class="lm-dot good"></span>
+              <h3>Cách LoanMatch tổ chức thông tin</h3>
+            </div>
+            <ul class="lm-list">
+              <li>Gom toàn bộ <strong>13 sản phẩm vay</strong> theo mục đích sử dụng vốn thực tế thay vì chia theo tên thương mại rời rạc.</li>
+              <li>Chuẩn hóa khung thông tin chi tiết cho từng sản phẩm: đặc điểm, đối tượng, tài sản bảo đảm và hồ sơ cơ bản.</li>
+              <li>Tích hợp công cụ <strong>Thẩm định giả định</strong> để người dùng kiểm tra nhanh mức độ phù hợp ngay trên trình duyệt.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 5 NHÓM SẢN PHẨM VAY -->
+    <section class="lm-section">
+      <div class="container">
+        <div class="lm-head">
+          <span class="eyebrow">Danh mục giải pháp</span>
+          <h2>5 nhóm nhu cầu vay vốn trên LoanMatch</h2>
+          <p>
+            Danh mục hiện tại bao gồm 13 sản phẩm vay được phân thành 5 nhóm nhu cầu để người dùng dễ định hướng đúng nhóm cần tìm:
+          </p>
+        </div>
+
+        <div class="lm-cat-grid">
+          <article class="lm-cat-card">
+            <div>
+              <span class="lm-cat-meta">Nhóm 01 · Bất động sản</span>
+              <h3>Vay mua &amp; xây sửa nhà đất</h3>
+              <p>Các gói vay trung và dài hạn phục vụ mua nhà ở, nhận chuyển nhượng quyền sử dụng đất hoặc xây dựng, cải tạo nhà ở.</p>
+            </div>
+            <a class="lm-text-link" href="products/Tất cả/Tất cả sản phẩm.html?category=real-estate">
+              Xem nhóm Bất động sản →
+            </a>
+          </article>
+
+          <article class="lm-cat-card">
+            <div>
+              <span class="lm-cat-meta">Nhóm 02 · Mua ô tô</span>
+              <h3>Vay mua xe ô tô</h3>
+              <p>Hỗ trợ tài chính mua ô tô mới hoặc ô tô đã qua sử dụng với phương thức bảo đảm linh hoạt từ chính chiếc xe mua.</p>
+            </div>
+            <a class="lm-text-link" href="products/Tất cả/Tất cả sản phẩm.html?category=car">
+              Xem nhóm Mua ô tô →
+            </a>
+          </article>
+
+          <article class="lm-cat-card">
+            <div>
+              <span class="lm-cat-meta">Nhóm 03 · Tiêu dùng (3 gói)</span>
+              <h3>Vay tiêu dùng cá nhân</h3>
+              <p>Gồm vay tiêu dùng tín chấp, vay tiêu dùng có tài sản bảo đảm và vay cầm cố giấy tờ có giá (sổ tiết kiệm, trái phiếu).</p>
+            </div>
+            <a class="lm-text-link" href="products/Tất cả/Tất cả sản phẩm.html?category=consumer">
+              Xem nhóm Tiêu dùng →
+            </a>
+          </article>
+
+          <article class="lm-cat-card">
+            <div>
+              <span class="lm-cat-meta">Nhóm 04 · Kinh doanh (2 gói)</span>
+              <h3>Vay bổ sung vốn kinh doanh</h3>
+              <p>Bao gồm vay kinh doanh ngắn hạn (bổ sung vốn lưu động) và vay kinh doanh dài hạn (đầu tư mở rộng cơ sở, thiết bị).</p>
+            </div>
+            <a class="lm-text-link" href="products/Tất cả/Tất cả sản phẩm.html?category=business">
+              Xem nhóm Kinh doanh →
+            </a>
+          </article>
+
+          <article class="lm-cat-card">
+            <div>
+              <span class="lm-cat-meta">Nhóm 05 · Khác (4 gói)</span>
+              <h3>Nhu cầu tài chính chuyên biệt</h3>
+              <p>Tập trung vào vay tái cơ cấu / chuyển khoản vay, du học &amp; đào tạo, bù đắp tài chính / nộp thuế và năng lượng xanh.</p>
+            </div>
+            <a class="lm-text-link" href="products/Tất cả/Tất cả sản phẩm.html?category=other">
+              Xem nhóm Khác →
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CÁC PHÂN HỆ CHỨC NĂNG -->
+    <section class="lm-section soft">
+      <div class="container">
+        <div class="lm-head">
+          <span class="eyebrow">Kiến trúc tính năng</span>
+          <h2>Các phân hệ chính trên nền tảng LoanMatch</h2>
+          <p>
+            Hệ thống được chia thành 3 khu vực tương tác chính giúp người dùng đi từ tra cứu sản phẩm đến đánh giá sơ bộ và kết nối tư vấn:
+          </p>
+        </div>
+
+        <div class="lm-mod-grid">
+          <div class="lm-mod-card">
+            <span class="lm-mod-step">PHÂN HỆ 01</span>
+            <h3>Kho dữ liệu &amp; Bộ lọc sản phẩm</h3>
+            <p>
+              Cho phép xem toàn bộ 13 gói vay hoặc lọc nhanh theo từng nhóm nhu cầu, đi kèm trang chi tiết riêng cho từng loại khoản vay.
+            </p>
+            <a class="lm-text-link" href="products/Tất cả/Tất cả sản phẩm.html">
+              Mở trang Sản phẩm vay →
+            </a>
+          </div>
+
+          <div class="lm-mod-card">
+            <span class="lm-mod-step">PHÂN HỆ 02</span>
+            <h3>Thẩm định giả định</h3>
+            <p>
+              Mô phỏng đánh giá sơ bộ dựa trên thu nhập, mục đích vay và tài sản bảo đảm nhằm giúp người dùng tự ước lượng khả năng tiếp cận vốn.
+            </p>
+            <a class="lm-text-link" href="Thẩm định giả định.html">
+              Thử Thẩm định giả định →
+            </a>
+          </div>
+
+          <div class="lm-mod-card">
+            <span class="lm-mod-step">PHÂN HỆ 03</span>
+            <h3>Kết nối tư vấn trực tuyến</h3>
+            <p>
+              Biểu mẫu gửi yêu cầu tư vấn theo từng nhu cầu cụ thể cùng các kênh liên hệ nhanh (Hotline, Zalo, Messenger) hỗ trợ giải đáp.
+            </p>
+            <a class="lm-text-link" href="Liên hệ.html">
+              Đến trang Liên hệ →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LƯU Ý PHẠM VI DỰ ÁN -->
+    <section class="lm-section">
+      <div class="container">
+        <div class="lm-notice">
+          <div>
+            <h3>Phạm vi thông tin của website demo LoanMatch</h3>
+            <p>
+              LoanMatch là nền tảng web demo phục vụ mục đích tra cứu, đối chiếu thông tin và mô phỏng thẩm định sơ bộ. Các thông số lãi suất, hạn mức và điều kiện vay mang tính chất tham khảo; điều kiện áp dụng thực tế phụ thuộc vào chính sách của từng ngân hàng tại thời điểm nộp hồ sơ.
+            </p>
+          </div>
+          <a href="Về chúng tôi.html" class="btn-lm-light">
+            Trang Về chúng tôi →
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <hr>
+    <div class="footer-container">
+      <div class="footer-col">
+        <h3>LoanMatch</h3>
+        <p>Giải pháp so sánh và tư vấn khoản vay tối ưu, minh bạch cho người dùng.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Thông tin liên hệ</h3>
+        <p><strong>Địa chỉ:</strong> Hà Nội, Việt Nam</p>
+        <p><strong>Hotline:</strong> 0123 456 789</p>
+        <p><strong>Email:</strong> support@loanmatch.com</p>
+      </div>
+      <div class="footer-col">
+        <h3>Liên kết nhanh</h3>
+        <ul>
+          <li><a href="../index.html">Trang chủ</a></li>
+          <li><a href="Giới thiệu.html">Giới thiệu</a></li>
+          <li><a href="products/Tất cả/Tất cả sản phẩm.html">Sản phẩm vay</a></li>
+          <li><a href="Tính khoản vay.html">Tính khoản vay</a></li>
+          <li><a href="Thẩm định giả định.html">Thẩm định giả định</a></li>
+          <li><a href="Về chúng tôi.html">Về chúng tôi</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>LoanMatch · Website phục vụ nhu cầu tư vấn so sánh khoản vay</p>
+    </div>
+  </footer>
+</body>
+</html>
