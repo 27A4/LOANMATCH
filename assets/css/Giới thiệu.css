@@ -423,7 +423,45 @@ body.intro-page {
   text-align: center;
   padding-top: 12px;
   font-size: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
+
+.floating-contact {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999; /* Đảm bảo luôn nổi trên các phần khác */
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Định dạng từng hình tròn */
+.contact-icon {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  transition: transform 0.2s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.contact-icon:hover {
+  transform: scale(1.1); /* Phóng to nhẹ khi di chuột */
+}
+
+/* Màu sắc từng icon */
+.phone { background-color: #e46e6e; }
+.zalo { background-color: #498ecb; }
+.messenger { background-color: #0084ff; }
+.back-to-top { background-color: #21848f; }
 
 @media (max-width: 900px) {
   .lm-hero-grid,
