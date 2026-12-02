@@ -114,8 +114,26 @@ input, textarea {
 }
 textarea { resize: vertical; }
 
-@media (max-width: 800px) {
-  .nav { flex-direction: column; padding: 12px 0; }
-  .nav nav { width: 100%; overflow-x: auto; gap: 20px; }
-  .nav nav a { white-space: nowrap; padding: 8px 0; }
+/* Máy tính bảng */
+@media (max-width: 1000px) {
+    .category-grid,
+    .lm-hero-grid,
+    .lm-two-col,
+    .lm-cat-grid,
+    .lm-mod-grid,
+    .intro-page .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+/* Điện thoại */
+@media (max-width: 600px) {
+    .category-grid,
+    .intro-strip,
+    .lm-hero-grid,
+    .lm-two-col,
+    .lm-cat-grid,
+    .lm-mod-grid,
+    .intro-page .footer-container {
+        grid-template-columns: 1fr;
+    }
 }

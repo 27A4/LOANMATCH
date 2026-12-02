@@ -86,7 +86,7 @@
   gap: 8px;
 }
 
-  
+
 /* Styling cho Footer 40px 0 20px */
 
 .site-footer {
@@ -149,7 +149,7 @@
   margin-top: 30px;
   padding-top: 15px;
   font-size: 17px;
-  
+  color: #a0a0a0;
 }
 
 .floating-contact {
@@ -189,10 +189,27 @@
 .messenger { background-color: #0084ff; }
 .back-to-top { background-color: #21848f; }
 
-/*hien thi tren dth */
+/* Máy tính bảng */
 @media (max-width: 1000px) {
-  .category-grid { grid-template-columns: repeat(2, 1fr); }
+    .category-grid,
+    .lm-hero-grid,
+    .lm-two-col,
+    .lm-cat-grid,
+    .lm-mod-grid,
+    .intro-page .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
+
+/* Điện thoại */
 @media (max-width: 600px) {
-  .category-grid, .intro-strip { grid-template-columns: 1fr; }
+    .category-grid,
+    .intro-strip,
+    .lm-hero-grid,
+    .lm-two-col,
+    .lm-cat-grid,
+    .lm-mod-grid,
+    .intro-page .footer-container {
+        grid-template-columns: 1fr;
+    }
 }

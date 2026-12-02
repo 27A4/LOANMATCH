@@ -106,5 +106,26 @@
 }
 .empty { padding: 50px; background: white; border: 1px dashed var(--border); text-align: center; }
 
-@media (max-width: 900px) { .product-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 600px) { .product-grid { grid-template-columns: 1fr; } }
+/* Máy tính bảng */
+@media (max-width: 1000px) {
+    .category-grid,
+    .lm-hero-grid,
+    .lm-two-col,
+    .lm-cat-grid,
+    .lm-mod-grid,
+    .intro-page .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+/* Điện thoại */
+@media (max-width: 600px) {
+    .category-grid,
+    .intro-strip,
+    .lm-hero-grid,
+    .lm-two-col,
+    .lm-cat-grid,
+    .lm-mod-grid,
+    .intro-page .footer-container {
+        grid-template-columns: 1fr;
+    }
+}
